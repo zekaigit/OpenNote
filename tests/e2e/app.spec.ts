@@ -476,19 +476,13 @@ test('previews Markdown with GFM and opens local links', async () => {
     expect(imageWidth).toBe(1)
     expect(await frame.locator('body').getAttribute('data-scripted')).toBeNull()
 
-    const outlineButton = preview.getByRole('button', { name: '大纲' })
-    const outline = harness.page.locator('.outline-menu')
-    await expect(outline).toBeVisible()
+    await preview.getByRole('button', { name: '大纲' }).click()
     await expect(harness.page.locator('.outline-menu .outline-item')).toHaveCount(2)
     await expect(harness.page.locator('.outline-menu .outline-item').first()).toContainText(
       'Markdown 预览'
     )
     await harness.page.locator('.outline-menu .outline-item').nth(1).click()
-    await expect(outline).toBeVisible()
-    await outlineButton.click()
-    await expect(outline).toBeHidden()
-    await outlineButton.click()
-    await expect(outline).toBeVisible()
+    await expect(harness.page.locator('.outline-menu')).toBeHidden()
 
     const copyButton = frame.locator('.code-copy-button').first()
     await copyButton.click({ force: true })

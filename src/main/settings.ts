@@ -12,7 +12,6 @@ const DEFAULT_SETTINGS: Settings = {
   wordWrap: false,
   wrapInPreview: true,
   syncScroll: true,
-  markdownOutlineOpen: true,
   markdownReadingStyle: 'github',
   showLineNumbers: true,
   showFoldGutter: true,
