@@ -17,8 +17,8 @@
     "notices": "node scripts/generate-third-party-notices.mjs",
     "verify-version": "node scripts/verify-version.mjs",
     "clean:release": "node scripts/clean-release.mjs",
-    "dist": "npm run clean:release && npm run build && electron-builder --win nsis",
-    "dist:dir": "npm run clean:release && npm run build && electron-builder --win --dir"
+    "dist": "npm run clean:release && npm run build && electron-builder --win nsis --publish never",
+    "dist:dir": "npm run clean:release && npm run build && electron-builder --win --dir --publish never"
   },
   "devDependencies": {
     "@codemirror/autocomplete": "6.20.4",
