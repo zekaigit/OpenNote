@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added a `v*` tag-triggered Windows release workflow that builds and drafts GitHub Releases.
 - Added bundled OpenNote and third-party license notices to Windows distributions.
 - Added GitHub Actions Windows CI for typechecking, unit tests, and Electron E2E tests.
 

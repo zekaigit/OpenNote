@@ -150,6 +150,8 @@ scripts/                发布产物清理等维护脚本
 
 GitHub Actions 会在推送到 `main`、提交 Pull Request 或手动触发时运行 Windows CI，依次执行类型检查、Vitest 单元测试和 Playwright Electron E2E 测试。
 
+推送 `v*` 标签会触发 Windows Release 工作流，重新执行完整检查、构建安装包和 `SHA256SUMS.txt`，并创建待确认的 GitHub Draft Release。
+
 ```bash
 npm run typecheck
 npm test
