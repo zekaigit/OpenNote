@@ -133,6 +133,14 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
               />
               Markdown 源码与预览同步滚动
             </label>
+            <label className="checkbox-field">
+              <input
+                type="checkbox"
+                checked={draft.markdownOutlineOpen}
+                onChange={(event) => update({ markdownOutlineOpen: event.target.checked })}
+              />
+              默认打开 Markdown 大纲
+            </label>
             <label className="field">
               <span>Markdown 阅读风格</span>
               <select

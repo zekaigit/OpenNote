@@ -82,6 +82,7 @@ export function PreviewPane() {
   const theme = useEditorStore((state) => state.settings?.theme ?? 'light')
   const readingStyle = useEditorStore((state) => state.settings?.markdownReadingStyle ?? 'github')
   const syncScroll = useEditorStore((state) => state.settings?.syncScroll ?? true)
+  const outlineOpen = useEditorStore((state) => state.settings?.markdownOutlineOpen ?? true)
   const activeTab = tabs.find((tab) => tab.id === activeId)
   const isMarkdown = activeTab?.languageId === 'markdown'
 
@@ -90,7 +91,6 @@ export function PreviewPane() {
   const [srcdoc, setSrcdoc] = useState('')
   const [tooLarge, setTooLarge] = useState(false)
   const [outline, setOutline] = useState<{ id: string; text: string; level: number }[]>([])
-  const [outlineOpen, setOutlineOpen] = useState(false)
 
   const refresh = useCallback(() => {
     if (!activeId) return
@@ -116,7 +116,6 @@ export function PreviewPane() {
   }, [activeId, activeTab?.filePath, theme, readingStyle])
 
   useEffect(() => {
-    setOutlineOpen(false)
     refresh()
   }, [refresh, activeId])
 
@@ -137,19 +136,7 @@ export function PreviewPane() {
     }
   }, [activeId, refresh])
 
-  useEffect(() => {
-    if (!outlineOpen) return
-    const close = (event: MouseEvent): void => {
-      const target = event.target as Element | null
-      if (target?.closest('.outline-menu') || target?.closest('.preview-outline')) return
-      setOutlineOpen(false)
-    }
-    document.addEventListener('pointerdown', close)
-    return () => document.removeEventListener('pointerdown', close)
-  }, [outlineOpen])
-
   const scrollToHeading = (id: string): void => {
-    setOutlineOpen(false)
     const doc = iframeRef.current?.contentDocument
     doc?.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
@@ -209,6 +196,10 @@ export function PreviewPane() {
     const next = !syncScroll
     void changeSettings({ syncScroll: next })
     if (next) syncPreviewToEditor()
+  }
+
+  const toggleOutline = (): void => {
+    void changeSettings({ markdownOutlineOpen: !outlineOpen })
   }
 
   const handleFrameLoad = useCallback(() => {
@@ -298,7 +289,6 @@ export function PreviewPane() {
       markedDoc.__opennoteLinks = true
 
       doc.addEventListener('click', (event) => {
-        setOutlineOpen(false)
         const target = event.target as Element | null
         const anchor = target?.closest ? target.closest('a') : null
         if (!anchor) return
@@ -412,9 +402,10 @@ export function PreviewPane() {
           <div className="preview-outline">
             <button
               type="button"
-              className="secondary-button"
-              title="文档大纲"
-              onClick={() => setOutlineOpen((open) => !open)}
+              className={`preview-outline-button${outlineOpen ? ' active' : ''}`}
+              title={outlineOpen ? '关闭文档大纲' : '打开文档大纲'}
+              aria-pressed={outlineOpen}
+              onClick={toggleOutline}
             >
               大纲
             </button>

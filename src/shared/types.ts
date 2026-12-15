@@ -35,6 +35,7 @@ export interface Settings {
   wordWrap: boolean
   wrapInPreview: boolean
   syncScroll: boolean
+  markdownOutlineOpen: boolean
   markdownReadingStyle: MarkdownReadingStyle
   showLineNumbers: boolean
   showFoldGutter: boolean

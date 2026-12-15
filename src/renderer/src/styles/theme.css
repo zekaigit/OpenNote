@@ -420,8 +420,7 @@ textarea:focus-visible {
   gap: 4px;
 }
 
-.preview-actions .secondary-button,
-.preview-outline .secondary-button {
+.preview-actions .secondary-button {
   padding: 3px 8px;
   font-size: 11px;
 }
@@ -447,7 +446,8 @@ textarea:focus-visible {
   border-color: var(--accent);
 }
 
-.preview-sync-button {
+.preview-sync-button,
+.preview-outline-button {
   flex: none;
   height: 22px;
   padding: 0 8px;
@@ -459,12 +459,14 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
-.preview-sync-button:hover {
+.preview-sync-button:hover,
+.preview-outline-button:hover {
   border-color: var(--accent);
   color: var(--text);
 }
 
-.preview-sync-button.active {
+.preview-sync-button.active,
+.preview-outline-button.active {
   border-color: transparent;
   background: var(--accent-soft);
   color: var(--accent);
