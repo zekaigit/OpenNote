@@ -1,0 +1,84 @@
+appId: com.opennote.app
+productName: OpenNote
+copyright: Copyright © 2026 OpenNote
+
+directories:
+  output: release
+  buildResources: resources
+
+# Electron ships Chromium with every locale; the editor only UI is Chinese/English.
+electronLanguages:
+  - zh-CN
+  - en-US
+compression: normal
+
+files:
+  - out/**
+  - package.json
+
+asar: true
+asarUnpack:
+  - out/main/search-worker.js
+  - out/main/chunks/**
+
+extraResources:
+  - from: LICENSE
+    to: LICENSE
+  - from: THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+
+fileAssociations:
+  - ext:
+      - md
+      - markdown
+      - mdown
+      - mkd
+    name: OpenNote.Markdown
+    description: Markdown document
+  - ext:
+      - txt
+      - log
+    name: OpenNote.Text
+    description: Text document
+  - ext:
+      - c
+      - h
+      - cpp
+      - cc
+      - cxx
+      - hpp
+      - hxx
+      - hh
+      - ino
+    name: OpenNote.Source
+    description: C or C++ source file
+  - ext:
+      - sh
+      - bash
+      - zsh
+      - ksh
+    name: OpenNote.Shell
+    description: Shell script
+  - ext:
+      - py
+      - pyw
+      - pyi
+    name: OpenNote.Python
+    description: Python source file
+
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: OpenNote
+  deleteAppDataOnUninstall: false
