@@ -9,6 +9,8 @@ OpenNote 是一款面向 Windows 的本地优先文本与代码编辑器，基�
 
 所有文件都在本地处理，无需账号、云同步或在线服务。
 
+[**下载最新版 Windows x64 安装包**](../../releases/latest)
+
 ## 特性概览
 
 - **本地优先**：直接编辑磁盘文件，支持最近文件、拖拽打开、会话恢复、外部修改提示和单实例文件转发。
@@ -46,11 +48,13 @@ OpenNote 是一款面向 Windows 的本地优先文本与代码编辑器，基�
 
 ## 下载与安装
 
-在仓库的 GitHub Releases 页面下载最新版 Windows 安装包：
+在 [GitHub Releases](../../releases/latest) 页面下载最新版 Windows 安装包：
 
 ```text
 OpenNote-<version>-x64.exe
 ```
+
+安装包作为 Release 附件发布，不放在 Git 源码目录中。
 
 系统要求：64 位 Windows 10 或 Windows 11。应用已包含 Electron 运行环境，不需要额外安装 Node.js、.NET 或 WebView2。
 
