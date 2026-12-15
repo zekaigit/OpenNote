@@ -189,6 +189,8 @@ npm run test:e2e
 
 更多协作约定见 [AGENTS.md](AGENTS.md)。
 
+团队版本发布和正式安装包审核请遵循 [RELEASING.md](RELEASING.md)。
+
 ## License
 
 本项目基于 [MIT License](LICENSE) 开源。安装包中随附的第三方组件许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
