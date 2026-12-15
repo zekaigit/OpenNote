@@ -87,7 +87,18 @@ export interface OpenPathOptions {
   silent?: boolean
 }
 
-export async function openPath(filePath: string, options: OpenPathOptions = {}): Promise<boolean> {
+let openPathQueue: Promise<void> = Promise.resolve()
+
+export function openPath(filePath: string, options: OpenPathOptions = {}): Promise<boolean> {
+  const result = openPathQueue.then(() => openPathNow(filePath, options))
+  openPathQueue = result.then(
+    () => undefined,
+    () => undefined
+  )
+  return result
+}
+
+async function openPathNow(filePath: string, options: OpenPathOptions): Promise<boolean> {
   const store = useEditorStore.getState()
   const settings = store.settings
   if (!settings) return false

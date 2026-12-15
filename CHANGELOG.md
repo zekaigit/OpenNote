@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- File-open requests are now serialized so rapidly opening multiple files activates them in request order.
 - The Windows installer now registers Markdown, text/log, C/C++, Shell, and Python file associations, and running instances open files forwarded from new launches.
 
 ## [0.6.1] - 2026-12-14

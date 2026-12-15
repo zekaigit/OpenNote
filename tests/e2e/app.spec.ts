@@ -248,6 +248,7 @@ test('keeps each tab state and undo history when switching tabs', async () => {
     await writeFile(fileB, 'BBB\n', 'utf8')
 
     await openFile(harness, fileA)
+    await expect(harness.page.locator('.tab.active .tab-name')).toHaveText('a.txt')
     await openFile(harness, fileB)
     await expect(harness.page.locator('.tab.active .tab-name')).toHaveText('b.txt')
 
